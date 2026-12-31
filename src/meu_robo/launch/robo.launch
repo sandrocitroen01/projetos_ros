@@ -1,0 +1,7 @@
+<launch>
+  <param name="robot_description" textfile="$(find meu_robo)/urdf/robo.urdf"/>
+
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+  <node name="simulador" pkg="meu_robo" type="simulador.py" output="screen"/>
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find meu_robo)/rviz/robo.rviz"/>
+</launch>

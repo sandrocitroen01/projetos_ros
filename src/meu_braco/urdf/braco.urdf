@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<robot name="braco">
+
+  <material name="cinza"><color rgba="0.3 0.3 0.3 1"/></material>
+  <material name="azul"><color rgba="0.1 0.4 0.9 1"/></material>
+
+  <!-- PECA 1: a base -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.05"/>
+      <geometry><cylinder radius="0.20" length="0.10"/></geometry>
+      <material name="cinza"/>
+    </visual>
+  </link>
+
+  <!-- PECA 2: a torre -->
+  <link name="torre">
+    <visual>
+      <origin xyz="0 0 0.10"/>
+      <geometry><box size="0.16 0.10 0.20"/></geometry>
+      <material name="azul"/>
+    </visual>
+  </link>
+
+  <!-- JUNTA: prende a torre na base e deixa ela girar -->
+  <joint name="junta_base" type="revolute">
+    <parent link="base_link"/>
+    <child link="torre"/>
+    <origin xyz="0 0 0.10"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="1"/>
+  </joint>
+
+  <material name="laranja"><color rgba="1.0 0.5 0.0 1"/></material>
+  <material name="verde"><color rgba="0.1 0.7 0.3 1"/></material>
+
+  <!-- PECA 3: o braco -->
+  <link name="braco">
+    <visual>
+      <origin xyz="0 0 0.25"/>
+      <geometry><box size="0.08 0.08 0.50"/></geometry>
+      <material name="laranja"/>
+    </visual>
+  </link>
+
+  <joint name="junta_ombro" type="revolute">
+    <parent link="torre"/>
+    <child link="braco"/>
+    <origin xyz="0 0 0.20"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+  </joint>
+
+  <!-- PECA 4: o antebraco -->
+  <link name="antebraco">
+    <visual>
+      <origin xyz="0 0 0.20"/>
+      <geometry><box size="0.06 0.06 0.40"/></geometry>
+      <material name="azul"/>
+    </visual>
+  </link>
+
+  <joint name="junta_cotovelo" type="revolute">
+    <parent link="braco"/>
+    <child link="antebraco"/>
+    <origin xyz="0 0 0.50"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.2" upper="2.2" effort="10" velocity="1"/>
+  </joint>
+
+  <!-- PECA 5: a mao -->
+  <link name="mao">
+    <visual>
+      <origin xyz="0 0 0.05"/>
+      <geometry><box size="0.04 0.16 0.10"/></geometry>
+      <material name="verde"/>
+    </visual>
+  </link>
+
+  <joint name="junta_punho" type="revolute">
+    <parent link="antebraco"/>
+    <child link="mao"/>
+    <origin xyz="0 0 0.40"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.0" upper="1.0" effort="10" velocity="1"/>
+  </joint>
+
+</robot>

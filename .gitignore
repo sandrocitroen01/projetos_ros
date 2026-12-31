@@ -1,0 +1,21 @@
+# Gerado pelo catkin_make (cada pessoa gera o seu)
+build/
+devel/
+install/
+logs/
+.catkin_workspace
+
+# Link para a instalacao local do ROS; o catkin_make recria
+src/CMakeLists.txt
+
+# Gravacoes: grandes demais para o GitHub e podem mostrar pessoas
+*.bag
+*.bag.active
+
+# Graficos gerados (os escolhidos ficam em docs/imagens)
+dados/*.png
+
+# Python e editor
+__pycache__/
+*.pyc
+.vscode/

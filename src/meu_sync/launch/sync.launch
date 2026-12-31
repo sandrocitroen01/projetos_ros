@@ -1,0 +1,5 @@
+<launch>
+  <node name="camera" pkg="minha_camera" type="camera.py" output="screen"/>
+  <node name="simulador" pkg="meu_robo" type="simulador.py" output="screen"/>
+  <node name="medidor" pkg="meu_sync" type="medidor.py" output="screen"/>
+</launch>

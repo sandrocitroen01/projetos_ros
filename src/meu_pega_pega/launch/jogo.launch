@@ -1,0 +1,9 @@
+<launch>
+  <arg name="velocidade" default="1.0"/>
+
+  <node name="turtlesim" pkg="turtlesim" type="turtlesim_node"/>
+
+  <node name="cacadora" pkg="meu_pega_pega" type="cacadora.py" output="screen">
+    <param name="velocidade" value="$(arg velocidade)"/>
+  </node>
+</launch>

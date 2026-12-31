@@ -1,0 +1,11 @@
+<launch>
+  <arg name="lados" default="5"/>
+  <arg name="tamanho" default="2.0"/>
+
+  <node name="turtlesim" pkg="turtlesim" type="turtlesim_node"/>
+
+  <node name="poligono" pkg="meu_desenhista" type="poligono.py" output="screen">
+    <param name="lados" value="$(arg lados)"/>
+    <param name="tamanho" value="$(arg tamanho)"/>
+  </node>
+</launch>

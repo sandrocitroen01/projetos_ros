@@ -1,0 +1,12 @@
+<launch>
+  <arg name="automatico" default="false"/>
+
+  <param name="robot_description" textfile="$(find meu_braco)/urdf/braco.urdf"/>
+
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+
+  <node unless="$(arg automatico)" name="controles" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui"/>
+  <node if="$(arg automatico)" name="acenar" pkg="meu_braco" type="acenar.py" output="screen"/>
+
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find meu_braco)/rviz/braco.rviz"/>
+</launch>

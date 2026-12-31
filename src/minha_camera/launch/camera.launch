@@ -1,0 +1,8 @@
+<launch>
+  <node name="camera" pkg="minha_camera" type="camera.py" output="screen"/>
+  <node name="detector" pkg="minha_camera" type="detector.py" output="screen"/>
+  <node name="controle" pkg="minha_camera" type="controle.py" output="screen"/>
+
+  <node name="turtlesim" pkg="turtlesim" type="turtlesim_node"/>
+  <node name="visualizador" pkg="rqt_image_view" type="rqt_image_view" args="/camera/marcada"/>
+</launch>

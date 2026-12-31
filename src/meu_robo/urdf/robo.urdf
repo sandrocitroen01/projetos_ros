@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<robot name="robo">
+
+  <material name="azul"><color rgba="0.1 0.4 0.9 1"/></material>
+  <material name="vermelho"><color rgba="0.9 0.1 0.1 1"/></material>
+
+  <!-- Corpo -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.10"/>
+      <geometry><cylinder radius="0.20" length="0.20"/></geometry>
+      <material name="azul"/>
+    </visual>
+  </link>
+
+  <!-- Nariz: mostra onde fica a frente -->
+  <link name="laser">
+    <visual>
+      <geometry><box size="0.12 0.08 0.06"/></geometry>
+      <material name="vermelho"/>
+    </visual>
+  </link>
+
+  <joint name="junta_laser" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <origin xyz="0.12 0 0.23"/>
+  </joint>
+
+</robot>
